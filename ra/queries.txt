@@ -1,0 +1,19 @@
+1. select students with age greater than 21
+S[Age>'21'](student)
+
+2. project department with their name and respective hods
+P[DepartmentName,HoD](department)
+
+3. project rollno of students with age greater than 21 or which are male
+U[P[RollNo](S[Age>'21'](student))](P[RollNo](S[Gender='Male'](student)))
+
+4. select students with age < 21 and which are not male
+I[S[Age<'21'](student)](S[Gender!'Male'](student))
+OR
+D[S[Age<'21'](student)](S[Gender='Male'](student))
+
+5. rename hod to headofdepartments in table department
+R[department(DepartmentId,DepartmentName,headofdepartments,PhoneNumber)](department)
+
+6. project the rollno and name of the students and DepartmentId in which they have studied.
+P[RollNo,Name,DepartmentId](J[student](study))
